@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNO Game - Premium Web Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        
+        <!-- Opponent Top -->
+        <div class="player-area top-player" id="player-2">
+            <div class="player-info">
+                <span class="avatar">🤖</span>
+                <span class="name">Bot 2</span>
+                <span class="card-count" id="count-2">7 Cards</span>
+            </div>
+            <div class="hand" id="hand-2"></div>
+        </div>
+
+        <div class="middle-section">
+            <!-- Opponent Left -->
+            <div class="player-area left-player" id="player-1">
+                <div class="player-info">
+                    <span class="avatar">🤖</span>
+                    <span class="name">Bot 1</span>
+                    <span class="card-count" id="count-1">7 Cards</span>
+                </div>
+                <div class="hand" id="hand-1"></div>
+            </div>
+
+            <!-- Play Table -->
+            <div class="table-area">
+                <div class="deck-container">
+                    <!-- Draw Pile -->
+                    <div class="card-slot draw-pile" id="draw-pile" onclick="drawCardByHuman()">
+                        <div class="card back">
+                            <div class="card-inner">
+                                <span class="uno-logo">UNO</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Discard Pile -->
+                    <div class="card-slot discard-pile" id="discard-pile">
+                        <!-- Top card will appear here -->
+                    </div>
+                </div>
+                <div class="turn-indicator" id="turn-indicator">Your Turn!</div>
+                <div class="direction-indicator" id="direction-indicator">↻</div>
+                <button id="call-uno-btn" class="hidden">Call UNO!</button>
+            </div>
+
+            <!-- Opponent Right -->
+            <div class="player-area right-player" id="player-3">
+                <div class="player-info">
+                    <span class="avatar">🤖</span>
+                    <span class="name">Bot 3</span>
+                    <span class="card-count" id="count-3">7 Cards</span>
+                </div>
+                <div class="hand" id="hand-3"></div>
+            </div>
+        </div>
+
+        <!-- Human Player Bottom -->
+        <div class="player-area bottom-player active-turn" id="player-0">
+            <div class="hand" id="hand-0"></div>
+            <div class="player-info">
+                <span class="avatar">👤</span>
+                <span class="name">You</span>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Color Picker Dialog -->
+    <div class="overlay hidden" id="color-picker-overlay">
+        <div class="dialog glass-panel">
+            <h2>Choose a Color</h2>
+            <div class="color-options">
+                <div class="color-btn red" onclick="chooseColor('red')"></div>
+                <div class="color-btn blue" onclick="chooseColor('blue')"></div>
+                <div class="color-btn green" onclick="chooseColor('green')"></div>
+                <div class="color-btn yellow" onclick="chooseColor('yellow')"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Dialog -->
+    <div class="overlay hidden" id="game-over-overlay">
+        <div class="dialog glass-panel">
+            <h2 id="winner-text">You Win!</h2>
+            <button onclick="startGame()">Play Again</button>
+        </div>
+    </div>
+
+    <!-- Messages -->
+    <div id="toast-message" class="toast hidden">UNO!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
